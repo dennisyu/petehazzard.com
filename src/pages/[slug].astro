@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/content.json';
+export function getStaticPaths(){
+  const skip=['home-page','blog-index'];
+  return Object.values(data.pages).filter(p=>!skip.includes(p.slug)).map(p=>({params:{slug:p.slug},props:{p}}));
+}
+const {p}=Astro.props;
+---
+<Base title={p.title}><h1>{p.title}</h1>{p.hero && <img class="hero" src={p.hero} alt={p.title}/>}<article>{p.body.map((para)=>(<p>{para}</p>))}</article>
+{p.slug==='speaker' && (
+<section><h2>Request Speaking Information</h2>
+<!-- FORM HANDLER FLAG: No form handler exists in the archive or fleet notes. Placeholder Formspree endpoint below MUST be replaced with a real form ID (or an AWS Lambda/SES handler) before cutover, and tested end-to-end. Do not go live with REPLACE_ME. -->
+<form action="https://formspree.io/f/REPLACE_ME" method="POST">
+<label>Name<input name="name" required/></label><label>Email<input type="email" name="email" required/></label>
+<label>Organization<input name="organization"/></label><label>Event date<input type="date" name="event_date"/></label>
+<label>Event type<select name="event_type"><option>Keynote</option><option>Training / Workshop</option><option>Clinic / Guest Conducting</option><option>Other</option></select></label>
+<label>Message<textarea name="message" rows="6" required></textarea></label>
+<button type="submit">Request Speaking Information</button></form></section>)}
+</Base>

@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/content.json';
+const p = data.pages['home-page'];
+---
+<Base title={p.title}><h1>{p.title}</h1>{p.hero && <img class="hero" src={p.hero} alt="Pete Hazzard"/>}<article>{p.body.map((para)=>(<p>{para}</p>))}</article>
+<p><a href="/speaker/">Request Speaking Information</a> · <a href="/blog/">Read the Leadership Wired Blog</a> · <a href="/music/">Browse Music</a></p></Base>

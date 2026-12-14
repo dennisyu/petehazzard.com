@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/content.json';
+export function getStaticPaths(){ return data.blog.map(post=>({params:{slug:post.slug},props:{post}})); }
+const {post}=Astro.props;
+---
+<Base title={post.title}><h1>{post.title}</h1>{post.hero && <img class="hero" src={post.hero} alt={post.title}/>}<article>{post.body.map((para)=>(<p>{para}</p>))}</article><p><a href="/blog/">← All posts</a></p></Base>

@@ -1,0 +1,7 @@
+---
+import Base from '../../../layouts/Base.astro';
+import data from '../../../data/content.json';
+export function getStaticPaths(){ return data.music.map(m=>({params:{slug:m.slug},props:{m}})); }
+const {m}=Astro.props;
+---
+<Base title={m.title}><h1>{m.title}</h1>{m.hero && <img class="hero" src={m.hero} alt={m.title}/>}<article>{m.body.map((para)=>(<p>{para}</p>))}</article><p><a href="/music/">← All music</a></p></Base>

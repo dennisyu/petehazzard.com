@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/content.json';
+export function getStaticPaths(){ return data.cats.filter(c=>c.slug!=='index').map(c=>({params:{category:c.slug},props:{c}})); }
+const {c}=Astro.props;
+---
+<Base title={c.title}><h1>{c.title}</h1>{c.hero && <img class="hero" src={c.hero} alt={c.title}/>}<article>{c.body.map((para)=>(<p>{para}</p>))}</article><p><a href="/music/">← All music</a></p></Base>

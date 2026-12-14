@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/content.json';
+---
+<Base title="Leadership Wired Blog"><h1>Leadership Wired Blog</h1>
+{data.blog.map((post)=>(<div class="card"><h2><a href={`/blog/${encodeURIComponent(post.slug)}/`}>{post.title}</a></h2></div>))}
+<h2>Tags</h2><ul>{data.tags.map((t)=>(<li><a href={`/blog/tag/${encodeURIComponent(t.slug)}/`}>{t.slug}</a></li>))}</ul></Base>

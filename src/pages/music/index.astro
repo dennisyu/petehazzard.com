@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/content.json';
+const idx=data.cats.find(c=>c.slug==='index');
+---
+<Base title="Music"><h1>Music</h1>{idx?.hero && <img class="hero" src={idx.hero} alt="Music"/>}<article>{(idx?.body||[]).map((para)=>(<p>{para}</p>))}</article>
+<h2>Categories</h2><ul>{data.cats.filter(c=>c.slug!=='index').map(c=>(<li><a href={`/music/${c.slug}/`}>{c.title}</a></li>))}</ul>
+<h2>All Works ({data.music.length})</h2>{data.music.map((m)=>(<div class="card"><h3><a href={`/music/p/${m.slug}/`}>{m.title}</a></h3>{m.price && <p>{m.price}</p>}</div>))}</Base>

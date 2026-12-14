@@ -1,0 +1,9 @@
+---
+const {title="Pete Hazzard", description="Pete Hazzard — Leadership Speaker, Author, Conductor"} = Astro.props;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title} | Pete Hazzard</title><meta name="description" content={description}/>
+<style>body{font-family:Georgia,serif;max-width:860px;margin:0 auto;padding:0 20px 60px;color:#1c1c1c;line-height:1.65}header{padding:24px 0;border-bottom:2px solid #8a6d2f}nav a{margin-right:16px;color:#8a6d2f;text-decoration:none;font-family:Arial,sans-serif;font-size:14px}h1,h2{line-height:1.2}img.hero{width:100%;max-height:420px;object-fit:cover}article p{margin:0 0 1em}.card{border:1px solid #ddd;padding:16px;margin:12px 0}footer{margin-top:60px;border-top:1px solid #ddd;padding-top:16px;font-size:13px;color:#666}input,textarea,select{width:100%;padding:10px;margin:6px 0 14px}button{background:#8a6d2f;color:#fff;border:0;padding:12px 22px;cursor:pointer}</style></head>
+<body><header><strong style="font-size:22px">Pete Hazzard</strong><nav>
+<a href="/">Home</a><a href="/about-me/">About Me</a><a href="/speaker/">Speaker</a><a href="/the-conductors-circle/">The Conductor's Circle</a><a href="/books/">Books</a><a href="/blog/">Leadership Wired Blog</a><a href="/music/">Music</a><a href="/testimonials/">Testimonials</a></nav></header>
+<main><slot/></main><footer>Pete Hazzard — Educator. Conductor. Composer. Author.</footer></body></html>

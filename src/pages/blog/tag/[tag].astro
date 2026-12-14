@@ -1,0 +1,7 @@
+---
+import Base from '../../../layouts/Base.astro';
+import data from '../../../data/content.json';
+export function getStaticPaths(){ return data.tags.map(t=>({params:{tag:t.slug},props:{t}})); }
+const {t}=Astro.props;
+---
+<Base title={t.title}><h1>{t.slug}</h1><article>{t.body.map((para)=>(<p>{para}</p>))}</article><p><a href="/blog/">← Blog index</a></p></Base>
